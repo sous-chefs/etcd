@@ -5,6 +5,8 @@ etcd_installation_binary 'default'
 
 docker_service 'default' do
   storage_driver 'vfs'
+  # All etcd instances use host networking. Fedora's nested daemon needs no bridge.
+  bridge 'none' if platform?('fedora')
   if platform_family?('suse')
     install_method 'package'
     package_name 'docker'
