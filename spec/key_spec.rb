@@ -13,6 +13,26 @@ describe 'etcd_key' do
     allow_any_instance_of(key_class).to receive(:client_json).with('get', '--', '/test').and_return(current)
   end
 
+  context 'client paths' do
+    it 'uses the default client unless a prefix or executable is provided' do
+      resource = key_class.new('/test')
+      expect(resource.client_command('get', '/test').first).to eq('/usr/bin/etcdctl')
+    end
+
+    it 'uses the client under the selected prefix' do
+      resource = key_class.new('/test')
+      resource.etcd_bin_prefix '/opt/etcd/bin'
+      expect(resource.client_command('get', '/test').first).to eq('/opt/etcd/bin/etcdctl')
+    end
+
+    it 'prefers an explicit client over the prefix' do
+      resource = key_class.new('/test')
+      resource.etcdctl_bin '/custom/etcdctl'
+      resource.etcd_bin_prefix '/opt/etcd/bin'
+      expect(resource.client_command('watch', '/test').first).to eq('/custom/etcdctl')
+    end
+  end
+
   context 'unchanged value' do
     recipe do
       etcd_key '/test' do

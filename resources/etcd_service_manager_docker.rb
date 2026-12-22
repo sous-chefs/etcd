@@ -2,6 +2,7 @@
 
 provides :etcd_service_manager_docker
 unified_mode true
+use '_partial/_binary_prefix'
 use '_partial/_common'
 
 property :repo,

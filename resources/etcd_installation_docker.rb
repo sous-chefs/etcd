@@ -2,6 +2,7 @@
 
 provides :etcd_installation_docker
 unified_mode true
+use '_partial/_binary_prefix'
 use '_partial/_common'
 
 property :repo, String, default: 'quay.io/coreos/etcd', desired_state: false
