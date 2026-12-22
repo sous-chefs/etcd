@@ -3,6 +3,7 @@
 provides :etcd_installation_binary
 provides :etcd_installation
 unified_mode true
+use '_partial/_binary_prefix'
 use '_partial/_common'
 
 property :checksum, String, default: lazy { default_checksum }, desired_state: false

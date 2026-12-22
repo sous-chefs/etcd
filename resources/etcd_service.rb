@@ -2,6 +2,7 @@
 
 provides :etcd_service
 unified_mode true
+use '_partial/_binary_prefix'
 use '_partial/_common'
 
 # installation type and service_manager

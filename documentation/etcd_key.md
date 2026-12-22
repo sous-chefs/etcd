@@ -24,9 +24,12 @@ Manage v3 keys using an installed etcdctl client. Values are sent through standa
 | `cacert` | `String` | `unset` |
 | `cert` | `String` | `unset` |
 | `client_key` | `String` | `unset` |
-| `etcdctl_bin` | `String` | `'/usr/bin/etcdctl'` |
+| `etcd_bin_prefix` | `String` | `'/usr/bin'` |
+| `etcdctl_bin` | `String` | `File.join(etcd_bin_prefix, 'etcdctl')` |
 | `command_timeout` | `Integer` | `30` |
 | `watch_timeout` | `Integer` | `600` |
+
+Set `etcd_bin_prefix` to the directory used by your installation. An explicit `etcdctl_bin` takes precedence for all key actions.
 
 ## Example
 

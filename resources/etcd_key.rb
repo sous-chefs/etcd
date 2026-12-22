@@ -5,6 +5,8 @@ require 'base64'
 
 provides :etcd_key
 unified_mode true
+use '_partial/_binary_prefix'
+
 property :sensitive, [true, false], default: true
 
 property :key, String, name_property: true, desired_state: false
@@ -16,7 +18,7 @@ property :scheme, %w(http https), default: 'http', desired_state: false
 property :cacert, String, desired_state: false
 property :cert, String, desired_state: false
 property :client_key, String, desired_state: false
-property :etcdctl_bin, String, default: '/usr/bin/etcdctl', desired_state: false
+property :etcdctl_bin, String, default: lazy { ::File.join(etcd_bin_prefix, 'etcdctl') }, desired_state: false
 property :command_timeout, Integer, default: 30, desired_state: false
 property :watch_timeout, Integer, default: 600, desired_state: false
 

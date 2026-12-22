@@ -42,7 +42,7 @@ Shared by the installation, service and service manager resources. Most properti
 | `discovery_cacert` | `String` | `unset` |
 | `discovery_user` | `String` | `unset` |
 | `discovery_password` | `String` | `unset` |
-| `strict_reconfig_check` | `[true, false]` | `false` |
+| `strict_reconfig_check` | `[true, false]` | Omitted on the command line, `false` in YAML. Explicit values apply in both modes. |
 | `pre_vote` | `true`, `false` | Unset (use the etcd default) |
 | `auto_compaction_mode` | `periodic`, `revision` | Unset on the command line, `periodic` in YAML |
 | `auto_compaction_retention` | `String` | `'0'` (disabled). Use e.g. `'24h'` with `periodic` or `'1000'` with `revision`. |
