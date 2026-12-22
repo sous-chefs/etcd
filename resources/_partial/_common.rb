@@ -169,6 +169,14 @@ property :strict_reconfig_check,
           default: false,
           desired_state: false
 
+property :pre_vote,
+          [true, false],
+          desired_state: false
+
+property :auto_compaction_mode,
+          %w(periodic revision),
+          desired_state: false
+
 property :auto_compaction_retention,
           String,
           default: '0',

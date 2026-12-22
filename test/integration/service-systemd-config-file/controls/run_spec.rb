@@ -7,6 +7,9 @@ end
 
 control 'Check etcd configuration' do
   describe yaml('/etc/etcd/etcd-default.conf.yml') do
+    its('auto-compaction-mode') { should eq 'revision' }
+    its('auto-compaction-retention') { should eq '1000' }
+    its('pre-vote') { should eq false }
     its('name') { should eq 'default' }
     its('data-dir') { should eq '/default.etcd' }
     its('listen-peer-urls') { should eq 'http://localhost:2380' }

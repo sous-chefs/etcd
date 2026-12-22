@@ -43,7 +43,9 @@ Shared by the installation, service and service manager resources. Most properti
 | `discovery_user` | `String` | `unset` |
 | `discovery_password` | `String` | `unset` |
 | `strict_reconfig_check` | `[true, false]` | `false` |
-| `auto_compaction_retention` | `String` | `'0'` |
+| `pre_vote` | `true`, `false` | Unset (use the etcd default) |
+| `auto_compaction_mode` | `periodic`, `revision` | Unset on the command line, `periodic` in YAML |
+| `auto_compaction_retention` | `String` | `'0'` (disabled). Use e.g. `'24h'` with `periodic` or `'1000'` with `revision`. |
 | `enable_v2` | `[true, false]` | `true` |
 | `proxy` | `String` | `unset` |
 | `proxy_failure_wait` | `String` | `unset` |

@@ -78,6 +78,8 @@ module EtcdCookbook
                     discovery_user: new_resource.discovery_user,
                     discovery_password: new_resource.discovery_password,
                     strict_reconfig_check: new_resource.strict_reconfig_check,
+                    pre_vote: new_resource.pre_vote,
+                    auto_compaction_mode: new_resource.auto_compaction_mode,
                     auto_compaction_retention: new_resource.auto_compaction_retention,
                     enable_v2: new_resource.enable_v2,
                     cert_file: new_resource.cert_file,
@@ -129,6 +131,8 @@ module EtcdCookbook
         end
 
         opts << '-strict-reconfig-check=true' if new_resource.strict_reconfig_check == true
+        opts << "-pre-vote=#{new_resource.pre_vote}" unless new_resource.pre_vote.nil?
+        opts << "-auto-compaction-mode=#{new_resource.auto_compaction_mode}" if new_resource.auto_compaction_mode
         opts << "-auto-compaction-retention=#{new_resource.auto_compaction_retention}"
 
         # enable-v2 flag removed in v3.6
