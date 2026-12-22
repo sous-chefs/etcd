@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'yaml'
 
 describe 'etcd_service_manager_systemd' do
   platform 'ubuntu', '24.04'
@@ -46,6 +47,40 @@ describe 'etcd_service_manager_systemd' do
     it 'explicitly disables insecure discovery transport' do
       command = chef_run.systemd_unit('etcd-discovery.service').content[:Service][:ExecStart]
       expect(command).to include('-discovery-insecure-transport=false')
+    end
+  end
+
+  context 'compaction and pre-vote settings' do
+    recipe do
+      etcd_service_manager_systemd 'periodic' do
+        auto_compaction_mode 'periodic'
+        auto_compaction_retention '24h'
+        pre_vote false
+      end
+      etcd_service_manager_systemd 'revision' do
+        config_file '/etc/etcd/revision.yml'
+        auto_compaction_mode 'revision'
+        auto_compaction_retention '1000'
+        pre_vote true
+      end
+      etcd_service_manager_systemd 'default'
+    end
+
+    it 'passes durations and explicit false on the command line' do
+      command = chef_run.systemd_unit('etcd-periodic.service').content[:Service][:ExecStart]
+      expect(command).to include('-auto-compaction-mode=periodic', '-auto-compaction-retention=24h', '-pre-vote=false')
+    end
+
+    it 'renders revision retention as a string and pre-vote as a boolean' do
+      expect(chef_run).to render_file('/etc/etcd/revision.yml').with_content { |content|
+        expect(YAML.safe_load(content)).to include('auto-compaction-mode' => 'revision', 'auto-compaction-retention' => '1000', 'pre-vote' => true)
+      }
+    end
+
+    it 'omits the new flags by default' do
+      command = chef_run.systemd_unit('etcd-default.service').content[:Service][:ExecStart]
+      expect(command).not_to include('-auto-compaction-mode')
+      expect(command).not_to include('-pre-vote')
     end
   end
 
