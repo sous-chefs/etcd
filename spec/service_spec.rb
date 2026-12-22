@@ -50,6 +50,38 @@ describe 'etcd_service_manager_systemd' do
     end
   end
 
+  [nil, false, true].each do |setting|
+    context "strict_reconfig_check #{setting.inspect}" do
+      step_into :etcd_service
+      recipe do
+        etcd_service 'flags' do
+          service_manager 'systemd'
+          strict_reconfig_check setting unless setting.nil?
+          action :start
+        end
+        etcd_service_manager_systemd 'yaml' do
+          config_file '/etc/etcd/strict.yml'
+          strict_reconfig_check setting unless setting.nil?
+        end
+      end
+
+      it 'passes only explicit values through the service wrapper to the command line' do
+        command = chef_run.systemd_unit('etcd-flags.service').content[:Service][:ExecStart]
+        if setting.nil?
+          expect(command).not_to include('-strict-reconfig-check')
+        else
+          expect(command).to include("-strict-reconfig-check=#{setting}")
+        end
+      end
+
+      it 'writes a YAML boolean and preserves the false default' do
+        expect(chef_run).to render_file('/etc/etcd/strict.yml').with_content { |content|
+          expect(YAML.safe_load(content).fetch('strict-reconfig-check')).to eq(setting || false)
+        }
+      end
+    end
+  end
+
   context 'compaction and pre-vote settings' do
     recipe do
       etcd_service_manager_systemd 'periodic' do

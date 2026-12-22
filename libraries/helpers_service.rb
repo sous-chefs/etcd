@@ -130,7 +130,7 @@ module EtcdCookbook
           opts << "-discovery-proxy=#{new_resource.discovery_proxy}" unless new_resource.discovery_proxy.nil?
         end
 
-        opts << '-strict-reconfig-check=true' if new_resource.strict_reconfig_check == true
+        opts << "-strict-reconfig-check=#{new_resource.strict_reconfig_check}" if new_resource.property_is_set?(:strict_reconfig_check)
         opts << "-pre-vote=#{new_resource.pre_vote}" unless new_resource.pre_vote.nil?
         opts << "-auto-compaction-mode=#{new_resource.auto_compaction_mode}" if new_resource.auto_compaction_mode
         opts << "-auto-compaction-retention=#{new_resource.auto_compaction_retention}"
