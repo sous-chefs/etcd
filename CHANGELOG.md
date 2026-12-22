@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Standardise files with files in sous-chefs/repo-management
 Standardise files with files in sous-chefs/repo-management
 
+## [12.1.0](https://github.com/sous-chefs/etcd/compare/v12.0.0...v12.1.0) (2026-12-22)
+
+
+### Features
+
+* configure etcd auto-compaction mode and pre-vote ([#216](https://github.com/sous-chefs/etcd/issues/216)) ([e0342d9](https://github.com/sous-chefs/etcd/commit/e0342d903d65352760d59f031bf5f3df501f1c14))
+* support a custom etcd binary directory ([#215](https://github.com/sous-chefs/etcd/issues/215)) ([b24db2e](https://github.com/sous-chefs/etcd/commit/b24db2e1f528cc7d0bbed3e953bddff595584664))
+* support etcd_key binary prefixes and honor strict_reconfig_check false ([#218](https://github.com/sous-chefs/etcd/issues/218)) ([34a5b74](https://github.com/sous-chefs/etcd/commit/34a5b74abf9af9e515807d076c7d4e232927b213))
+
 ## [12.0.0](https://github.com/sous-chefs/etcd/compare/v11.2.0...v12.0.0) (2026-09-08)
 
 
