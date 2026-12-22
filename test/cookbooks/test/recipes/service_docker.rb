@@ -5,8 +5,12 @@ etcd_installation_binary 'default'
 
 docker_service 'default' do
   storage_driver 'vfs'
-  # Use the Docker repository instead of Fedora's Moby provider for the docker alias.
-  package_name 'docker-ce' if platform?('fedora')
+  # These test containers use host networking. Fedora's legacy iptables
+  # cannot create bridge NAT rules on the GitHub runner kernel.
+  if platform?('fedora')
+    bridge 'none'
+    iptables false
+  end
   if platform_family?('suse')
     install_method 'package'
     package_name 'docker'
