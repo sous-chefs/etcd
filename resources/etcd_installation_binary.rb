@@ -13,6 +13,10 @@ property :architecture, String, default: lazy { node['kernel']['machine'] == 'aa
 action :create do
   package 'tar'
 
+  directory new_resource.etcd_bin_prefix do
+    recursive true
+  end
+
   remote_file tarball_path do
     source new_resource.source
     checksum new_resource.checksum
@@ -22,9 +26,9 @@ action :create do
     next if binary == 'etcdutl' && !etcdutl_supported?
 
     execute "extract #{binary}" do
-      command ['tar', 'xzf', tarball_path, '-C', etcd_bin_prefix, "etcd-v#{new_resource.version}-linux-#{new_resource.architecture}/#{binary}", '--strip-components=1']
+      command ['tar', 'xzf', tarball_path, '-C', new_resource.etcd_bin_prefix, "etcd-v#{new_resource.version}-linux-#{new_resource.architecture}/#{binary}", '--strip-components=1']
       not_if do
-        path = "#{etcd_bin_prefix}/#{binary}"
+        path = ::File.join(new_resource.etcd_bin_prefix, binary)
         flag = binary == 'etcd' ? '--version' : 'version'
         ::File.exist?(path) && shell_out!(path, flag).stdout.match?(/(?:etcd Version:|etcdctl version:|etcdutl version:) #{Regexp.escape(new_resource.version)}(?:\s|$)/i)
       end
@@ -34,7 +38,7 @@ end
 
 action :delete do
   %w(etcd etcdctl etcdutl).each do |binary|
-    file "#{etcd_bin_prefix}/#{binary}" do
+    file ::File.join(new_resource.etcd_bin_prefix, binary) do
       action :delete
     end
   end
@@ -76,20 +80,4 @@ end
 
 def etcdutl_supported?
   Gem::Version.new(version) >= Gem::Version.new('3.5.0')
-end
-
-def etcd_bin_prefix
-  '/usr/bin'
-end
-
-def etcd_bin
-  "#{etcd_bin_prefix}/etcd"
-end
-
-def etcdctl_bin
-  "#{etcd_bin_prefix}/etcdctl"
-end
-
-def etcdutl_bin
-  "#{etcd_bin_prefix}/etcdutl"
 end

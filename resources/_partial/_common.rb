@@ -343,4 +343,5 @@ property :config_file,
           String,
           desired_state: false
 
-property :etcd_bin, String, default: '/usr/bin/etcd', desired_state: false
+property :etcd_bin_prefix, String, default: '/usr/bin', regex: %r{\A(?!.* / \.\.? (?:/|\z)) (?:/[a-zA-Z0-9_.+-]+)+ /?\z}x, desired_state: false
+property :etcd_bin, String, default: lazy { ::File.join(etcd_bin_prefix, 'etcd') }, desired_state: false

@@ -27,4 +27,13 @@ etcd_installation_binary 'default' do
 end
 ```
 
-Binaries are shared in `/usr/bin`. Uninstall affects every instance using them. The system tar package is shared and is retained. Supply `source` and `checksum` for an unlisted release or architecture.
+To run different versions side by side, set `etcd_bin_prefix` to a separate absolute directory for each version. Use the same prefix on the systemd resource, or let `etcd_service` pass it to both resources. An explicit `etcd_bin` overrides only the service executable.
+
+```ruby
+etcd_service 'example' do
+  etcd_bin_prefix '/opt/etcd/3.7.1/bin'
+  action [:create, :start]
+end
+```
+
+Binaries are shared in `/usr/bin` by default. Uninstall affects every instance using the selected directory. The system tar package is shared and is retained. Supply `source` and `checksum` for an unlisted release or architecture.

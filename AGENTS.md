@@ -16,7 +16,7 @@
 ## Implementation and verification
 
 * etcd_key must use the v3 API through etcdctl; the vendored Ruby etcd gem only speaks v2. v2 keys are not automatically migrated. Install the client before managing keys.
-* Binary resources share /usr/bin binaries. Delete is an explicit uninstall and affects other instances using that installation. Shared users and system directories are retained.
+* Binary resources share /usr/bin binaries by default. Delete is an explicit uninstall and affects other instances using that installation. Shared users and system directories are retained.
 * Systemd stop/restart must perform real service actions. Delete removes the unit, managed configuration, data, WAL, log and legacy marker for that instance.
 * Use Policyfile dependencies and real ChefSpec assertions: the previous spec directory was empty despite CI showing RSpec success.
 * Prefer privileged Dokken locally and in CI, including Docker with the vfs storage driver. Avoid VirtualBox on GitHub runners: observed VERR_SVM_IN_USE with KVM on main run 34216139491.

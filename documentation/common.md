@@ -81,7 +81,8 @@ Shared by the installation, service and service manager resources. Most properti
 | `no_proxy` | `String` | `unset` |
 | `auto_restart` | `[true, false]` | `false` |
 | `config_file` | `String` | `unset` |
-| `etcd_bin` | `String` | `'/usr/bin/etcd'` |
+| `etcd_bin_prefix` | `String` | `'/usr/bin'` |
+| `etcd_bin` | `String` | `File.join(etcd_bin_prefix, 'etcd')` |
 
 `discovery` is omitted for 3.7+. `discovery_srv` remains supported. `auto_restart` restarts systemd after managed unit or configuration changes. `config_file` selects YAML configuration instead of flags.
 
