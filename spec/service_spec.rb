@@ -6,6 +6,23 @@ describe 'etcd_service_manager_systemd' do
   platform 'ubuntu', '24.04'
   step_into :etcd_service_manager_systemd
 
+  context 'custom binary paths' do
+    recipe do
+      etcd_service_manager_systemd 'example' do
+        etcd_bin_prefix '/opt/etcd/bin'
+      end
+      etcd_service_manager_systemd 'override' do
+        etcd_bin_prefix '/opt/etcd/bin'
+        etcd_bin '/custom/etcd'
+      end
+    end
+
+    it 'uses the selected directory unless the executable is explicit' do
+      expect(chef_run.systemd_unit('etcd-example.service').content[:Service][:ExecStart]).to start_with('/opt/etcd/bin/etcd ')
+      expect(chef_run.systemd_unit('etcd-override.service').content[:Service][:ExecStart]).to start_with('/custom/etcd ')
+    end
+  end
+
   context 'configuring secure discovery' do
     recipe do
       etcd_service_manager_systemd 'discovery' do

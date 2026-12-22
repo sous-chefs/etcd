@@ -20,6 +20,54 @@ describe 'etcd resources' do
     end
   end
 
+  context 'a custom binary directory' do
+    step_into :etcd_installation_binary
+    recipe do
+      etcd_installation_binary 'example' do
+        etcd_bin_prefix '/opt/etcd/bin'
+      end
+    end
+
+    it 'creates the directory and extracts each binary there' do
+      expect(chef_run).to create_directory('/opt/etcd/bin').with(recursive: true)
+      %w(etcd etcdctl etcdutl).each do |binary|
+        expect(chef_run.execute("extract #{binary}").command).to include('/opt/etcd/bin')
+      end
+    end
+  end
+
+  %w(/opt/./bin /opt/../bin /opt/etcd/..).each do |prefix|
+    context "an ambiguous binary directory #{prefix}" do
+      recipe do
+        etcd_installation_binary 'example' do
+          etcd_bin_prefix prefix
+          action :delete
+        end
+      end
+
+      it 'rejects the path before removing files' do
+        expect { chef_run }.to raise_error(Chef::Exceptions::ValidationFailed)
+      end
+    end
+  end
+
+  context 'deleting a separate installation' do
+    step_into :etcd_installation_binary
+    recipe do
+      etcd_installation_binary 'example' do
+        etcd_bin_prefix '/opt/etcd/bin'
+        action :delete
+      end
+    end
+
+    it 'retains the default installation' do
+      %w(etcd etcdctl etcdutl).each do |binary|
+        expect(chef_run).to delete_file("/opt/etcd/bin/#{binary}")
+        expect(chef_run).not_to delete_file("/usr/bin/#{binary}")
+      end
+    end
+  end
+
   context 'binary deletion' do
     step_into :etcd_installation_binary
     recipe do

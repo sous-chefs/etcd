@@ -220,7 +220,7 @@ module EtcdCookbook
       end
 
       def etcdctl_bin
-        '/usr/bin/etcdctl'
+        ::File.join(new_resource.etcd_bin_prefix, 'etcdctl')
       end
 
       def etcdctl_cmd
